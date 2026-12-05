@@ -83,13 +83,42 @@ python -m unittest discover -s tests -v
 
 ## Web interface
 
-`app.py` is a small web page for the compiler, built with
-[Streamlit](https://streamlit.io). You can type or load a program, choose
-which phases to show, give the input for `INPUT` statements and run it. Each
-phase appears in its own tab. A second tab runs the parsing-technique
-demonstrations. The web page does not change the compiler: it runs
-`main.py` on the code, exactly like the terminal commands below, with a
-time limit of 15 seconds per run.
+`app.py` is a web page for the compiler, built with
+[Streamlit](https://streamlit.io). The web page does not change the
+compiler: it runs `main.py` on the code, exactly like the terminal commands
+above, with a time limit of 15 seconds per run.
+
+The page has three parts, chosen from the navigation bar at the top:
+
+- **Compiler**
+  - The **sidebar** holds the settings: an example picker, the phases to show
+    (grouped as front end, intermediate code, optimization and code
+    generation), the run mode (target machine, TAC interpreter or no run),
+    *Skip optimization*, and the input for `INPUT` statements.
+  - The **main area** holds the code editor and the **Compile** button.
+  - After compiling, a coloured **status bar** shows the result: success,
+    errors, runtime error or time limit. Any error messages are listed under
+    it.
+  - A **summary row** shows the number of tokens, errors, TAC instructions
+    before and after optimization, and target instructions, taken from the
+    `Summary:` line of the output.
+  - Each phase appears in its own **tab**. Every code block has a copy
+    button, and **Download output** saves the full text.
+- **Parsing techniques**: runs the FIRST/FOLLOW, LL(1), LR and SDD
+  demonstrations.
+- **About**: shows this README.
+
+### Light and dark mode
+
+The page opens in **light mode** when the computer is set to light mode (the
+default on most computers). To switch, open the **⋮** menu at the top right
+and choose **Light**, **Dark** or **System**. The browser remembers the
+choice. The sidebar shows which mode is active.
+
+Both colour schemes are defined in `.streamlit/config.toml`: `[theme]` holds
+the shared settings (indigo accent colour, fonts), and `[theme.light]` and
+`[theme.dark]` hold the colours of each mode. Streamlit 1.68 or newer is
+needed for these settings.
 
 Run it on your own computer:
 
@@ -115,6 +144,8 @@ in the terminal to stop it.
 
 ```
 cc project/
+├── .streamlit/
+│   └── config.toml                          light and dark theme of the web page
 ├── docs/
 │   └── Python++_Language_Specification.md   language specification v1.1
 ├── pypp/                                    the compiler

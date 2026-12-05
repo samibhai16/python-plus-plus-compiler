@@ -1,0 +1,43 @@
+# Theme for the Python++ web interface (app.py).
+#
+# [theme] holds the settings shared by both modes. [theme.light] and
+# [theme.dark] add the colours of each mode. Users switch between Light,
+# Dark and System in the app's menu (top-right "⋮" -> Settings).
+# Requires Streamlit 1.68 or newer (see requirements.txt).
+
+[theme]
+base = "light"                 # light mode is the default
+primaryColor = "#4F46E5"       # accent colour: indigo
+font = "sans-serif"            # Streamlit's built-in Source Sans (works offline)
+codeFont = "monospace"         # Streamlit's built-in Source Code Pro
+baseRadius = "medium"
+showSidebarBorder = true
+
+[theme.light]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5F9"
+textColor = "#1E2130"
+borderColor = "#E1E4EC"
+codeBackgroundColor = "#F4F5F9"
+linkColor = "#4F46E5"
+
+[theme.light.sidebar]
+backgroundColor = "#F7F8FB"
+
+[theme.dark]
+primaryColor = "#818CF8"       # lighter indigo, readable on a dark background
+backgroundColor = "#0F1117"
+secondaryBackgroundColor = "#1B1E28"
+textColor = "#E6E8EF"
+borderColor = "#2B2F3C"
+codeBackgroundColor = "#171A23"
+linkColor = "#A5B4FC"
+
+[theme.dark.sidebar]
+backgroundColor = "#141720"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
