@@ -1,0 +1,17 @@
+// Program 2: The five data types
+START
+    INT age = 21;
+    FLOAT gpa = 3.75;
+    CHAR grade = 'A';
+    STRING name = "Ayesha";
+    BOOL isEnrolled = TRUE;
+
+    PRINT("Name     : ", name);
+    PRINT("Age      : ", age);
+    PRINT("GPA      : ", gpa);
+    PRINT("Grade    : ", grade);
+    PRINT("Enrolled : ", isEnrolled);
+
+    INT unset;                     // default value 0
+    PRINT("Default INT: ", unset);
+STOP

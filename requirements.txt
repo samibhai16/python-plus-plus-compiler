@@ -1,0 +1,7 @@
+# The compiler itself (pypp/, main.py) uses only the Python standard library.
+
+# Only needed for the LALR(1) demonstration in parser_study/ply_lalr/.
+ply>=3.11
+
+# Only needed for the web interface (app.py).
+streamlit>=1.30

@@ -1,0 +1,46 @@
+// Program 7: Loops
+START
+    // FOR: sum of 1..10
+    INT sum = 0;
+    FOR (INT i = 1; i <= 10; i += 1) {
+        sum += i;
+    }
+    PRINT("Sum of 1..10 = ", sum);              // 55
+
+    // FOR counting down
+    FOR (INT k = 10; k >= 0; k -= 5) {
+        PRINT("k = ", k);                       // 10, 5, 0
+    }
+
+    // FOR with an existing variable and an empty initialization
+    INT p = 1;
+    FOR (; p < 100; p *= 2) {
+        PRINT("power of two: ", p);             // 1, 2, 4, 8, 16, 32, 64
+    }
+
+    // WHILE: count digits
+    INT n = 12345, digits = 0;
+    WHILE (n > 0) {
+        n = n / 10;
+        digits += 1;
+    }
+    PRINT("Digits: ", digits);                  // 5
+
+    // DO-WHILE: body runs at least once
+    INT count = 1;
+    DO {
+        PRINT("Count = ", count);
+        count += 1;
+    } WHILE (count <= 3);
+
+    // BREAK and CONTINUE
+    FOR (INT j = 1; j <= 10; j += 1) {
+        IF (j % 2 == 0) {
+            CONTINUE;                           // skip even numbers
+        }
+        IF (j > 7) {
+            BREAK;                              // stop at 9
+        }
+        PRINT("odd: ", j);                      // 1, 3, 5, 7
+    }
+STOP

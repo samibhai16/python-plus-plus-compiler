@@ -1,0 +1,78 @@
+/* Program 11: Student Result Processor
+   Demonstrates: globals, CONST, arrays, functions, recursion-free
+   helpers, FOR, WHILE, DO-WHILE, IF/ELSE IF, SWITCH, INPUT, PRINT. */
+
+CONST INT COUNT = 5;
+INT marks[5];                              // global array used by functions
+
+FUNC INT totalMarks() {
+    INT sum = 0;
+    FOR (INT i = 0; i < COUNT; i += 1) {
+        sum += marks[i];
+    }
+    RETURN sum;
+}
+
+FUNC CHAR gradeOf(FLOAT avg) {
+    IF (avg >= 85.0) {
+        RETURN 'A';
+    } ELSE IF (avg >= 70.0) {
+        RETURN 'B';
+    } ELSE IF (avg >= 50.0) {
+        RETURN 'C';
+    } ELSE {
+        RETURN 'F';
+    }
+}
+
+FUNC VOID printLine() {
+    PRINT("------------------------------");
+}
+
+START
+    STRING name;
+    INT total;
+    FLOAT average;
+    CHAR grade;
+
+    PRINT("Enter student name:");
+    INPUT(name);
+
+    // read marks with validation
+    FOR (INT i = 0; i < COUNT; i += 1) {
+        PRINT("Enter marks for subject ", i + 1, " (0-100):");
+        INPUT(marks[i]);
+        WHILE (marks[i] < 0 OR marks[i] > 100) {
+            PRINT("Invalid! Enter marks between 0 and 100:");
+            INPUT(marks[i]);
+        }
+    }
+
+    total = totalMarks();
+    average = FLOAT(total) / COUNT;
+    grade = gradeOf(average);
+
+    // count passed subjects with DO-WHILE
+    INT idx = 0, passed = 0;
+    DO {
+        IF (marks[idx] >= 50) {
+            passed += 1;
+        }
+        idx += 1;
+    } WHILE (idx < COUNT);
+
+    printLine();
+    PRINT("Student : ", name);
+    PRINT("Total   : ", total, " / ", COUNT * 100);
+    PRINT("Average : ", average);
+    PRINT("Grade   : ", grade);
+    PRINT("Passed  : ", passed, " of ", COUNT, " subjects");
+
+    SWITCH (grade) {
+        CASE 'A': { PRINT("Remark  : Excellent"); }
+        CASE 'B': { PRINT("Remark  : Very good"); }
+        CASE 'C': { PRINT("Remark  : Satisfactory"); }
+        DEFAULT:  { PRINT("Remark  : Needs improvement"); }
+    }
+    printLine();
+STOP

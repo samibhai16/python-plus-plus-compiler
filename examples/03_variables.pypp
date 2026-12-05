@@ -1,0 +1,20 @@
+// Program 3: Declaration, initialisation, reassignment, constants
+START
+    CONST INT MAX_SCORE = 100;
+    INT a = 10, b = 3, c;          // c gets default 0
+    FLOAT ratio;
+    STRING first = "Python", second = "++";
+
+    c = a + b;                     // 13
+    a += 5;                        // 15
+    b *= 2;                        // 6
+    c -= 1;                        // 12
+    a %= 4;                        // 3
+    ratio = c;                     // INT widened to FLOAT: 12.0
+    ratio /= 8;                    // 1.5
+
+    PRINT("a = ", a, ", b = ", b, ", c = ", c);
+    PRINT("ratio = ", ratio);
+    PRINT("Max score is ", MAX_SCORE);
+    PRINT(first + second);         // STRING concatenation
+STOP

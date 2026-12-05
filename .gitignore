@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# PLY-generated tables
+parser.out
+parsetab.py
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Compiler output
+*.asm
+
+# Streamlit secrets
+.streamlit/secrets.toml

@@ -1,0 +1,16 @@
+// Program 10: INPUT and PRINT
+START
+    STRING name;
+    INT age;
+    FLOAT height;
+
+    PRINT("Enter your name:");
+    INPUT(name);
+    PRINT("Enter your age and height in metres:");
+    INPUT(age, height);
+
+    PRINT();
+    PRINT("Hello ", name, "!");
+    PRINT("Next year you will be ", age + 1, " years old.");
+    PRINT("Your height in cm is ", height * 100);
+STOP

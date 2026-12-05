@@ -1,0 +1,37 @@
+// Program 5: Conditional statements
+START
+    INT marks = 78;
+    BOOL hasAttendance = TRUE;
+
+    // simple IF-ELSE
+    IF (marks >= 50) {
+        PRINT("Result: PASS");
+    } ELSE {
+        PRINT("Result: FAIL");
+    }
+
+    // ELSE IF chain
+    IF (marks >= 85) {
+        PRINT("Grade: A");
+    } ELSE IF (marks >= 70) {
+        PRINT("Grade: B");
+    } ELSE IF (marks >= 55) {
+        PRINT("Grade: C");
+    } ELSE {
+        PRINT("Grade: F");
+    }
+
+    // nested IF
+    IF (marks >= 50) {
+        IF (hasAttendance) {
+            PRINT("Eligible for certificate");
+        } ELSE {
+            PRINT("Passed, but attendance is short");
+        }
+    }
+
+    // logical operators
+    IF (marks >= 70 AND marks < 85 OR NOT hasAttendance) {
+        PRINT("Logical check is TRUE");
+    }
+STOP

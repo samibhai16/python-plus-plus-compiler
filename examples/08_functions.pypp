@@ -1,0 +1,36 @@
+// Program 8: Functions
+FUNC INT add(INT a, INT b) {
+    RETURN a + b;
+}
+
+FUNC INT factorial(INT n) {
+    IF (n <= 1) {
+        RETURN 1;
+    }
+    RETURN n * factorial(n - 1);           // recursion
+}
+
+FUNC BOOL isEven(INT x) {
+    RETURN x % 2 == 0;
+}
+
+FUNC FLOAT average(FLOAT a, FLOAT b) {
+    RETURN (a + b) / 2;                    // 2 is widened to 2.0
+}
+
+FUNC VOID greet(STRING who) {
+    PRINT("Hello, ", who, "!");
+}
+
+START
+    INT s = add(4, 6);
+    PRINT("4 + 6 = ", s);                  // 10
+    PRINT("5! = ", factorial(5));          // 120
+
+    IF (isEven(s)) {
+        PRINT(s, " is even");
+    }
+
+    PRINT("Average = ", average(3, 4.5));  // INT 3 → FLOAT; 3.75
+    greet("Python++");                     // call used as a statement
+STOP

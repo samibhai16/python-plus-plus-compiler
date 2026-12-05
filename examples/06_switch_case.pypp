@@ -1,0 +1,26 @@
+// Program 6: SWITCH with INT and CHAR
+START
+    INT day = 3;
+    CHAR option = 'b';
+
+    SWITCH (day) {
+        CASE 1: { PRINT("Monday"); }
+        CASE 2: { PRINT("Tuesday"); }
+        CASE 3: { PRINT("Wednesday"); }
+        CASE 4: { PRINT("Thursday"); }
+        CASE 5: { PRINT("Friday"); }
+        DEFAULT: { PRINT("Weekend"); }
+    }
+
+    SWITCH (option) {
+        CASE 'a': {
+            PRINT("You chose: Add");
+        }
+        CASE 'b': {
+            PRINT("You chose: Subtract");
+        }
+        DEFAULT: {
+            PRINT("Unknown option");
+        }
+    }
+STOP

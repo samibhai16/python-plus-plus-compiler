@@ -1,0 +1,21 @@
+// Program 4: Arithmetic, precedence and casts
+START
+    CONST FLOAT PI = 3.14159;
+    INT a = 17, b = 5;
+    FLOAT radius = 2.5, area;
+
+    PRINT("a + b = ", a + b);                 // 22
+    PRINT("a - b = ", a - b);                 // 12
+    PRINT("a * b = ", a * b);                 // 85
+    PRINT("a / b = ", a / b);                 // 3   (integer division)
+    PRINT("a % b = ", a % b);                 // 2
+    PRINT("FLOAT(a) / b = ", FLOAT(a) / b);   // 3.4
+    PRINT("2 + 3 * 4 = ", 2 + 3 * 4);         // 14
+    PRINT("(2 + 3) * 4 = ", (2 + 3) * 4);     // 20
+    PRINT("-a + b = ", -a + b);               // -12
+
+    area = PI * radius * radius;
+    PRINT("Area = ", area);                   // ≈ 19.6349375
+    PRINT("Area (truncated) = ", INT(area));  // 19
+    PRINT("ASCII of 'A' = ", INT('A'));       // 65
+STOP

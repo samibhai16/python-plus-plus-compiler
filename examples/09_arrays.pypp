@@ -1,0 +1,23 @@
+// Program 9: Arrays
+START
+    INT scores[5] = {72, 88, 95, 60, 81};
+    FLOAT temps[3];                        // 0.0, 0.0, 0.0
+    CHAR vowels[5] = {'a', 'e', 'i', 'o', 'u'};
+    INT total = 0, highest = scores[0];
+
+    FOR (INT i = 0; i < 5; i += 1) {
+        total += scores[i];
+        IF (scores[i] > highest) {
+            highest = scores[i];
+        }
+    }
+    PRINT("Total   = ", total);                     // 396
+    PRINT("Average = ", FLOAT(total) / 5);          // 79.2
+    PRINT("Highest = ", highest);                   // 95
+
+    scores[3] = 65;                                 // update an element
+    temps[0] = 36.6;
+    PRINT("Updated scores[3] = ", scores[3]);       // 65
+    PRINT("temps[0] = ", temps[0], ", temps[1] = ", temps[1]);
+    PRINT("Third vowel: ", vowels[2]);              // i
+STOP
